@@ -1,0 +1,25 @@
+class Solution {
+    /**
+     * @param {string[]} strs
+     * @return {string[][]}
+     */
+    groupAnagrams(strs: string[]): string[][] {
+        const count: Record<string, string[]> = {};
+
+        for (let str of strs) {
+            const alphabet: number[] = Array(26).fill(0);
+
+            // for each string compute is key based on the alphabet array
+            for (let i = 0; i < str.length; i++) {
+                alphabet[str.charCodeAt(i) - 97] = (alphabet[str.charCodeAt(i) - 97] ?? 0) + 1;
+            }
+
+            const key = alphabet.join("#");
+
+            // dont love that concat is another iteration
+            count[key] = count[key]?.concat(str) ?? [str];
+        }
+
+        return Object.values(count);
+    }
+}
