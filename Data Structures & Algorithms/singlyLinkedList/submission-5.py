@@ -1,0 +1,62 @@
+class Node:
+  def __init__(self, value: int, next: Node = None):
+    self.value = value
+    self.next = next
+
+
+class LinkedList:
+  def __init__(self):
+    self.head = Node(value=None, next=None)
+    self.tail = self.head
+
+  def get(self, index: int) -> int:
+    i = 0
+    curr = self.head.next
+
+    while i <= index and curr:
+      if i == index:
+        return curr.value
+
+      curr = curr.next
+      i += 1
+
+    return -1
+
+  def insertHead(self, val: int) -> None:
+    self.head.next = Node(val, self.head.next)
+
+    # update tail in the empty case
+    if self.tail == self.head:
+      self.tail = self.head.next
+
+  def insertTail(self, val: int) -> None:
+    self.tail.next = Node(val)
+    self.tail = self.tail.next
+
+  def remove(self, index: int) -> bool:
+    i = 0
+    prev = self.head
+    curr = self.head.next
+
+    while i <= index and curr:
+      if i == index:
+        prev.next = curr.next
+        if self.tail == curr:
+          self.tail = prev
+        return True
+
+      prev = curr
+      curr = curr.next
+      i += 1
+
+    return False
+
+  def getValues(self) -> List[int]:
+    curr = self.head.next
+    res = []
+
+    while curr:
+      res.append(curr.value)
+      curr = curr.next
+
+    return res
